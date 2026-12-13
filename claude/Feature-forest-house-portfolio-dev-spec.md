@@ -166,3 +166,5 @@ Session: 2026-11-27
 ## Git (2026-12-13)
 - This folder now continues https://github.com/nadysaptra/portfolio (branch `master`): old tip f79b5c5 tagged `v1.0.0` (React site); new site committed on top as `feat!: rebuild portfolio as a 3D Forest House tour (v2)`, tagged `v2.0.0`; package.json version 2.0.0. History preserved, push is a fast-forward.
 - .gitignore: node_modules, dist, .firebase, .DS_Store, .claude, .remember, .impeccable, .playwright-mcp. The old repo's committed .firebase cache files were dropped.
+- Pushed 2026-12-13: `master` f79b5c5..b66a087 (fast-forward) plus tags `v1.0.0`, `v2.0.0`. GitHub's Dependabot notice on push: shipped dependencies have 0 advisories (`npm audit --omit=dev`); remaining moderates are in the dev-only @gltf-transform/cli tree (glob/minimatch). Old v1 React lockfile alerts should close as Dependabot rescans master.
+- Follow-up: `npm audit fix` (non-breaking) bumped cross-spawn 7.0.6 → 7.1.2 in the dev tool tree, clearing the critical (Windows-only) advisory. 4 moderates remain in @gltf-transform/cli → glob/minimatch; fixing them needs a major downgrade of the tool, so left as-is (dev-only, never shipped).
