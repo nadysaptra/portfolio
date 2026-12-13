@@ -1,0 +1,1333 @@
+/* Fonts are self-hosted (Fontsource, latin subset) — no third-party font requests. */
+@import '@fontsource/young-serif/latin-400.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-700.css';
+
+:root {
+  --color-bg: #1c2a24;
+  --color-fog: #2b3d33;
+  --color-panel: rgba(20, 30, 25, 0.78);
+  --color-text: #f1ead9;
+  --color-muted: #b9b29f;
+  --color-accent: #e3a857;
+  --color-line: rgba(241, 234, 217, 0.16);
+
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --gutter: 16px;
+  --radius: 14px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scene */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Loader */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-content: center;
+  gap: var(--space-2);
+  justify-items: center;
+  background: var(--color-bg);
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.js .loader {
+  display: grid;
+}
+
+/*
+ * Without the 3D scene (no JavaScript, no WebGL, or the model failed to load): a still of the
+ * scene behind the content, and none of the scene controls.
+ */
+html:not(.js) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--color-bg) url("/scene-still.jpg") center / cover no-repeat;
+}
+
+html:not(.js) :is(.scene, .zoom-controls, .tour-rail, .sound-toggle, .hero__hint) {
+  display: none;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader__moon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-1);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fffdf3, #e8e1cb 60%, #cfc7ad);
+  animation: loader-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes loader-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.loader__name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.loader__label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.loader__bar {
+  width: 180px;
+  height: 2px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.loader__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.2s linear;
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--gutter);
+}
+
+.site-header {
+  transition: background-color 0.3s, border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background: rgba(14, 22, 18, 0.72);
+  border-bottom-color: var(--color-line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.site-header__logo {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.site-header__nav {
+  display: flex;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.sound-toggle {
+  white-space: nowrap;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(20, 30, 25, 0.5);
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.sound-toggle__state {
+  color: var(--color-accent);
+}
+
+.site-header__nav a {
+  text-decoration: none;
+  color: var(--color-muted);
+  transition: color 0.2s;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a.is-active {
+  color: var(--color-text);
+}
+
+/* The text menu needs ~870px alongside the header buttons; below 1100px it's left out and the
+   header keeps logo + Sound + Contact form (+ Download CV from 768px). */
+@media (max-width: 1099px) {
+  .site-header__nav {
+    display: none;
+  }
+}
+
+/* Stops — each is one camera position in the tour */
+main {
+  position: relative;
+  z-index: 5;
+}
+
+/*
+ * Phones: a panel fills most of a small screen, so each stop opens with a screen of scene,
+ * the panel scrolls past, then more scene while the camera moves on.
+ */
+.stop {
+  display: flex;
+  align-items: flex-start;
+  padding: 65vh var(--gutter) 35vh;
+  padding: 65svh var(--gutter) 35svh;
+}
+
+/* Side-by-side layout: landscape tablets and up. Portrait tablets keep the stacked phone layout
+   (keep in sync with SIDE_LAYOUT in main.js). */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1024px) {
+  .stop {
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: center;
+    padding: var(--space-5) var(--gutter) var(--space-4);
+  }
+
+  .stop--right {
+    justify-content: flex-end;
+  }
+}
+
+.stop--intro {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: flex-end;
+  /* Phones: the first screen is the island; the hero copy starts just below it. */
+  padding: 58vh var(--gutter) var(--space-4);
+  padding: 58svh var(--gutter) var(--space-4);
+}
+
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1024px) {
+  .stop--intro {
+    padding: var(--space-5) var(--gutter) var(--space-4);
+  }
+}
+
+/* Scrim behind the hero copy so it reads cleanly over the busy scene. */
+.stop--intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 16, 13, 0) 45%, rgba(10, 16, 13, 0.82) 70%);
+}
+
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1024px) {
+  .stop--intro::before {
+    background:
+      linear-gradient(to right, rgba(10, 16, 13, 0.8) 0%, rgba(10, 16, 13, 0.55) 32%, rgba(10, 16, 13, 0) 58%),
+      linear-gradient(to top, rgba(10, 16, 13, 0.6) 0%, rgba(10, 16, 13, 0) 40%);
+  }
+}
+
+/* Wide screens: right-hand panels clear the tour rail and zoom buttons. */
+@media (min-width: 1024px) {
+  .stop--right {
+    padding-right: 96px;
+  }
+}
+
+/*
+ * Reveal-on-scroll is an enhancement: content is visible by default, and only starts hidden once
+ * the inline script in index.html has added `.js` (removed again if the 3D scene can't run).
+ */
+.panel,
+.hero {
+  width: 100%;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .panel,
+.js .hero {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.stop.is-visible .panel,
+.stop.is-visible .hero {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entries inside a panel arrive one after another, just behind the panel itself. */
+.timeline li,
+.projects li,
+.skills div {
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js .timeline li,
+.js .projects li,
+.js .skills div {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.stop.is-visible .timeline li,
+.stop.is-visible .projects li,
+.stop.is-visible .skills div {
+  opacity: 1;
+  transform: none;
+}
+
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(1) { transition-delay: 0.15s; }
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(2) { transition-delay: 0.23s; }
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(3) { transition-delay: 0.31s; }
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(4) { transition-delay: 0.39s; }
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(5) { transition-delay: 0.47s; }
+.stop.is-visible :is(.timeline li, .projects li, .skills div):nth-child(n + 6) { transition-delay: 0.55s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .hero,
+  .timeline li,
+  .projects li,
+  .skills div {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}
+
+.panel {
+  max-width: 480px;
+  padding: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Long timelines (5–6 roles) go two columns on wide screens, so they fit a 720px-tall laptop. */
+@media (min-width: 1200px) {
+  .panel--wide {
+    max-width: 700px;
+  }
+
+  .panel--wide .timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-3);
+  }
+
+  .panel--wide .timeline li:last-child {
+    padding-bottom: var(--space-2);
+  }
+}
+
+/* Short laptop screens (e.g. 1280×720, 1366×768): compact the long timelines so they fit. */
+@media (min-width: 1200px) and (max-height: 860px) {
+  .panel--wide {
+    max-width: 780px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .panel--wide h2 {
+    margin-bottom: 0.625rem;
+    font-size: 1.625rem;
+  }
+
+  .panel--wide .timeline li,
+  .panel--wide .timeline li:last-child {
+    padding-bottom: 0.625rem;
+  }
+
+  .panel--wide .timeline__desc {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  /* Centre panels in the space below the fixed header, not the whole window. */
+  .stop:not(.stop--intro) {
+    padding-top: 88px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Hero copy sits directly on the scene — no box, so a shadow keeps it legible.
+   On first load it waits for the camera's fly-in (--hero-delay is cleared afterwards in main.js). */
+.hero {
+  max-width: 680px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  transition-delay: var(--hero-delay, 0s);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+.panel p:last-child,
+.hero p:last-child {
+  margin-bottom: 0;
+}
+
+.lede {
+  color: var(--color-muted);
+}
+
+/* Lists */
+.timeline,
+.projects,
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Timeline — roles and education */
+.timeline li {
+  position: relative;
+  padding: 0 0 var(--space-2) var(--space-3);
+  border-left: 1px solid var(--color-line);
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.45em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.timeline__role {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.panel .timeline__meta {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.panel .timeline__desc {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+}
+
+/* Projects */
+.projects li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem var(--space-2);
+  padding: 0.75rem 0;
+}
+
+.projects li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.projects li:first-child {
+  padding-top: 0;
+}
+
+.projects__name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+a.projects__name {
+  text-underline-offset: 3px;
+}
+
+a.projects__name:hover {
+  color: var(--color-accent);
+}
+
+.projects__meta {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.projects__desc {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 480px) {
+  .projects li {
+    grid-template-columns: 1fr;
+  }
+
+  .projects__meta {
+    text-align: left;
+  }
+}
+
+/* Skills */
+.skills {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: var(--space-2);
+}
+
+.skills dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-top: 0.2em;
+}
+
+.skills dd {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Contact */
+.cta {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem var(--space-2);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Contact links are pill buttons with a 44px touch target. */
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.links a:hover {
+  border-color: var(--color-accent);
+  background: rgba(227, 168, 87, 0.1);
+}
+
+.links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Footer — includes the model credit required by CC BY-NC 4.0. */
+.site-footer {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--gutter) var(--space-5);
+  border-top: 1px solid var(--color-line);
+  background: linear-gradient(to bottom, rgba(16, 24, 20, 0), rgba(16, 24, 20, 0.85) 40%);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__credit {
+  font-size: 0.75rem;
+}
+
+/* Skip link — hidden until focused. */
+.skip-link {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--gutter);
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #1c2a24;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Soft vignette over the scene so copy and edges sit calmly on it. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(6, 12, 10, 0.55) 100%),
+    linear-gradient(to bottom, rgba(6, 12, 10, 0.45), rgba(6, 12, 10, 0) 18%);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #1c2a24;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background: #f0bd72;
+  transform: translateY(-1px);
+}
+
+.button:focus-visible,
+.zoom-controls button:focus-visible,
+.tour-rail a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.button--ghost {
+  background: rgba(20, 30, 25, 0.45);
+  border-color: var(--color-line);
+  color: var(--color-text);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.button--ghost:hover {
+  background: rgba(20, 30, 25, 0.7);
+  border-color: var(--color-accent);
+}
+
+/* Phones already have Download CV in the hero; keep the header uncluttered. */
+.site-header__cv {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .site-header__cv {
+    display: inline-flex;
+  }
+}
+
+.button--small {
+  min-height: 36px;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+}
+
+/* Hero */
+.hero .lede {
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-3);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+  max-width: 36rem;
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats dt {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.hero__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: var(--space-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hero__hint::before {
+  content: "";
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(var(--color-accent), transparent);
+  animation: hint 2.2s ease-in-out infinite;
+}
+
+@keyframes hint {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+/* About motto */
+.motto {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--color-muted);
+}
+
+/* Tour rail — where you are in the walk; desktop only. */
+.tour-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .tour-rail {
+    position: fixed;
+    top: 50%;
+    right: 18px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transform: translateY(-50%);
+  }
+
+  .tour-rail a {
+    position: relative;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-line);
+    transition: background-color 0.3s, transform 0.3s;
+  }
+
+  .tour-rail a span {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: rgba(20, 30, 25, 0.8);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(6px, -50%);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+
+  .tour-rail a:hover span,
+  .tour-rail a:focus-visible span {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .tour-rail a.is-active {
+    background: var(--color-accent);
+    transform: scale(1.4);
+  }
+}
+
+/* Zoom controls — tablet and up; on phones the close-up stops already frame the props. */
+.zoom-controls {
+  position: fixed;
+  right: 12px;
+  bottom: var(--space-3);
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(20, 30, 25, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 768px) {
+  .zoom-controls {
+    display: flex;
+  }
+}
+
+.zoom-controls button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom-controls button + button {
+  border-top: 1px solid var(--color-line);
+}
+
+.zoom-controls button[data-zoom="reset"] {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.zoom-controls button:hover:not(:disabled) {
+  background: rgba(227, 168, 87, 0.15);
+}
+
+.zoom-controls button:disabled {
+  color: rgba(241, 234, 217, 0.3);
+  cursor: default;
+}
+
+/* ── Contact form ─────────────────────────────────────────────────────────── */
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+/* Header opener: icon-only on phones, icon + label from tablet up. */
+.form-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(20, 30, 25, 0.5);
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-toggle .icon {
+  color: var(--color-accent);
+}
+
+.form-toggle:hover {
+  border-color: var(--color-accent);
+  background: rgba(227, 168, 87, 0.12);
+}
+
+.form-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.form-toggle__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .form-toggle__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* Contact panel */
+.contact-lede {
+  color: var(--color-muted);
+}
+
+.contact-open {
+  gap: 0.625rem;
+}
+
+.contact-alt {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.contact-alt .cta {
+  font-size: 1rem;
+}
+
+/* Page behind the open dialog doesn't scroll (class set in contact.js). */
+html.is-dialog-open {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* no layout jump where scrollbars take up space */
+}
+
+/* Dialog */
+.contact-dialog {
+  overscroll-behavior: contain;
+  width: min(520px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100dvh - 2 * var(--gutter));
+  padding: var(--space-3);
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: rgba(22, 32, 27, 0.96);
+  color: var(--color-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.contact-dialog::backdrop {
+  background: rgba(6, 12, 10, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.contact-dialog[open] {
+  animation: dialog-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* Phones: a bottom sheet. */
+@media (max-width: 767px) {
+  .contact-dialog {
+    width: 100vw;
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog[open] {
+    animation: none;
+  }
+}
+
+.contact-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.contact-dialog__close:hover {
+  background: rgba(241, 234, 217, 0.08);
+  color: var(--color-text);
+}
+
+.contact-dialog__close:focus-visible,
+.contact-form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.contact-dialog__head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0 var(--space-4) var(--space-3) 0;
+}
+
+.contact-dialog__badge,
+.contact-dialog__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(227, 168, 87, 0.14);
+  color: var(--color-accent);
+  font-size: 1.25rem;
+}
+
+.contact-dialog h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.contact-dialog__head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Fields */
+.contact-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.contact-form[hidden] {
+  display: none;
+}
+
+/* Once sent, the intro line gives way to the confirmation. */
+.contact-dialog[data-state="sent"] #contact-intro {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.field__label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.field__count {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: rgba(10, 16, 13, 0.6);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming into the field */
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.contact-form textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+  border-color: rgba(241, 234, 217, 0.3);
+}
+
+.contact-form :is(input, textarea):focus {
+  border-color: var(--color-accent);
+  background: rgba(10, 16, 13, 0.85);
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: #e88a6a;
+}
+
+.field__error {
+  min-height: 0;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #f0a184;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+.field--trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__error {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid rgba(232, 138, 106, 0.5);
+  border-radius: 12px;
+  background: rgba(232, 138, 106, 0.1);
+  font-size: 0.875rem;
+}
+
+.contact-form__submit {
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.75;
+  cursor: progress;
+  transform: none;
+}
+
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(28, 42, 36, 0.3);
+  border-top-color: #1c2a24;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.contact-dialog[data-state="sending"] .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sent */
+.contact-dialog__done {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0 var(--space-1);
+  text-align: center;
+}
+
+.contact-dialog__done[hidden] {
+  display: none;
+}
+
+.contact-dialog__check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(127, 174, 143, 0.18);
+  color: #a8d59b;
+  font-size: 1.5rem;
+}
+
+.contact-dialog__done h3 {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.contact-dialog__done p {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
+
+.contact-dialog__done strong {
+  color: var(--color-text);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Capture mode (?capture): scene only, for re-shooting the share image and fallback still. */
+html.capture :is(.site-header, main, .site-footer, .tour-rail, .zoom-controls, .skip-link) {
+  display: none;
+}

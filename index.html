@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nady — Frontend Engineer</title>
+    <meta
+      name="description"
+      content="Dwi Saputra Nady, frontend engineer at 360&amp;5 in Yogyakarta, Indonesia, building web, Shopify and mobile apps since 2013."
+    />
+    <link rel="canonical" href="https://nadysaptra.web.id/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1c2a24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nadysaptra.web.id/" />
+    <meta property="og:title" content="Nady — Frontend Engineer" />
+    <meta
+      property="og:description"
+      content="Fast, polished storefronts and apps. Frontend engineer at 360&amp;5, 13 years shipping web and mobile products."
+    />
+    <meta property="og:image" content="https://nadysaptra.web.id/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A moonlit cabin in the forest with the headline: Fast, polished storefronts and apps, built with care." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Mark that scripts run, so scroll reveals can hide content until it animates in. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dwi Saputra Nady",
+        "alternateName": "Nady",
+        "jobTitle": "Frontend Engineer",
+        "worksFor": { "@type": "Organization", "name": "360&5" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Yogyakarta", "addressCountry": "ID" },
+        "email": "mailto:saputranady@gmail.com",
+        "url": "https://nadysaptra.web.id/",
+        "sameAs": ["https://www.linkedin.com/in/saputranady"],
+        "knowsAbout": ["Shopify Plus", "Liquid", "React", "TypeScript", "Angular", "Vue.js", "Flutter", "React Native", "Web performance"]
+      }
+    </script>
+  </head>
+  <body style="--hero-delay: 2.4s">
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="icon-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2.5" width="6" height="3.2" rx="1" />
+        <path d="M9 4H6.5A2.5 2.5 0 0 0 4 6.5v12A2.5 2.5 0 0 0 6.5 21H12" />
+        <path d="M15 4h2.5A2.5 2.5 0 0 1 20 6.5V10" />
+        <path d="M8 10h8M8 14h4.5" />
+        <path d="M19.4 13.6a1.4 1.4 0 0 1 2 2L16 21h-2.5v-2.5z" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </symbol>
+    </svg>
+    <a class="skip-link" href="#about">Skip to content</a>
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="loader" role="status" aria-live="polite">
+      <span class="loader__moon" aria-hidden="true"></span>
+      <span class="loader__name">Nady</span>
+      <span class="loader__label">Walking into the forest…</span>
+      <span class="loader__bar"><span class="loader__fill"></span></span>
+    </div>
+
+    <header class="site-header">
+      <a class="site-header__logo" href="#intro">Nady</a>
+      <div class="site-header__actions">
+        <nav class="site-header__nav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#now">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="sound-toggle" type="button" aria-pressed="false">
+          Sound <span class="sound-toggle__state">off</span>
+        </button>
+        <a class="form-toggle" href="mailto:saputranady@gmail.com" data-open-contact aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-form" /></svg>
+          <span class="form-toggle__label">Contact form</span>
+        </a>
+        <a class="button button--small site-header__cv" href="/cv/saputra-nady-cv.pdf" download>Download CV</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="intro" class="stop stop--intro">
+        <div class="hero">
+          <h1>Fast, polished storefronts and apps, built with care.</h1>
+          <p class="lede">
+            I'm Dwi Saputra Nady, a frontend engineer at 360&amp;5. For 13 years I've shipped web and
+            mobile products for agencies, startups and local governments; today I build Shopify Plus
+            storefronts from Yogyakarta, Indonesia.
+          </p>
+          <div class="hero__actions">
+            <a class="button" href="/cv/saputra-nady-cv.pdf" download>Download CV</a>
+            <a class="button button--ghost" href="https://www.linkedin.com/in/saputranady" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button button--ghost" href="mailto:saputranady@gmail.com">Email me</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Years building</dt><dd>13+</dd></div>
+            <div><dt>Teams shipped with</dt><dd>14</dd></div>
+            <div><dt>Countries worked for</dt><dd>4</dd></div>
+            <div><dt>Village sites launched</dt><dd>~220</dd></div>
+          </dl>
+          <p class="hero__hint" aria-hidden="true">Scroll to walk around the house</p>
+        </div>
+      </section>
+
+      <section id="about" class="stop">
+        <article class="panel">
+          <p class="eyebrow">01 — About</p>
+          <h2>Hi, I'm Nady.</h2>
+          <blockquote class="motto">Striving for knowledge, thriving on deadlines.</blockquote>
+          <p>
+            I've been building for the web since 2013, for agencies, startups, product teams and local
+            governments, from tournament platforms and chat apps to tourism guides for Magelang and
+            Wonosobo. Today I build Shopify Plus storefronts at 360&amp;5.
+          </p>
+          <p>
+            I care most about polished UI, clean integrations and pages that stay fast and responsive
+            on every screen, and I enjoy leading a team toward a good deadline.
+          </p>
+        </article>
+      </section>
+
+      <section id="now" class="stop stop--right">
+        <article class="panel">
+          <p class="eyebrow">02 — Now &amp; recent</p>
+          <h2>Where I work</h2>
+          <ol class="timeline">
+            <li>
+              <h3 class="timeline__role">Frontend Engineer</h3>
+              <p class="timeline__meta">360&amp;5, Shopify Plus agency · Singapore · Feb 2024 – Present</p>
+              <p class="timeline__desc">
+                Building and looking after storefronts for several Shopify Plus brands, including Moneymax,
+                HushHome, Playful Promises and Pivene, turning designs into fast, responsive store experiences
+                and shipping new features as each brand grows.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Senior Frontend Engineer</h3>
+              <p class="timeline__meta">Datacakra, Jakarta · Apr 2022 – Feb 2024</p>
+              <p class="timeline__desc">
+                Built and managed the frontend for Mythic Protocol, a Datacakra partner: reusable React +
+                TypeScript components, API integration, and a site that stays quick and polished on desktop,
+                tablet and mobile.
+              </p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="journey" class="stop" data-nav="now">
+        <article class="panel panel--wide">
+          <p class="eyebrow">03 — Experience</p>
+          <h2>2019 – 2023</h2>
+          <ol class="timeline">
+            <li>
+              <h3 class="timeline__role">Full Stack Engineer</h3>
+              <p class="timeline__meta">Vemobo, Yogyakarta · Sep 2021 – Aug 2023</p>
+              <p class="timeline__desc">
+                Kept Vemobo's client apps running and moving forward, fixing issues and adding features across
+                Flutter mobile apps, Laravel back ends and Vue.js web front ends.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Senior Software Engineer</h3>
+              <p class="timeline__meta">TriSquare Technology, Malaysia · May 2022 – May 2023</p>
+              <p class="timeline__desc">
+                Built React Native apps for TriSquare's clients, including new screens for the MeBooks mobile
+                app, and developed and maintained a live-sports app in Angular + TypeScript and an education
+                system in Vue.js.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Senior Software Engineer</h3>
+              <p class="timeline__meta">Byolate Technologies, Belgrade · Apr – Oct 2022</p>
+              <p class="timeline__desc">
+                Shipped new features and kept Byolate's client applications running smoothly, working across a
+                React front end and a Laravel back end.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Software Engineer</h3>
+              <p class="timeline__meta">AccelByte, Yogyakarta · Dec 2021 – Mar 2022</p>
+              <p class="timeline__desc">
+                Added and maintained features in Project Blackbox, AccelByte's backend-as-a-service console,
+                using React + TypeScript, Tailwind and Electron to meet the needs of multiple client teams.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Frontend Engineer</h3>
+              <p class="timeline__meta">Bountie, Singapore · Mar 2020 – Dec 2021</p>
+              <p class="timeline__desc">
+                Built the web tools tournament organisers use to set up and run their events, translating Figma
+                and Zeplin designs into accessible Angular screens with Bootstrap, Tailwind and Angular
+                Material.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Frontend Engineer</h3>
+              <p class="timeline__meta">Helo Chat · Aug 2019 – Feb 2020</p>
+              <p class="timeline__desc">
+                Built Helo's web messenger in React, contributed to the Helo Official Account web app (a
+                business-messaging tool similar to LINE Official Account), and helped the mobile team set up its
+                Flutter codebase.
+              </p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="roots" class="stop stop--right" data-nav="now">
+        <article class="panel panel--wide">
+          <p class="eyebrow">04 — Experience</p>
+          <h2>2013 – 2019</h2>
+          <ol class="timeline">
+            <li>
+              <h3 class="timeline__role">Software Engineer</h3>
+              <p class="timeline__meta">HiApp, Yogyakarta · Jan 2018 – Aug 2019</p>
+              <p class="timeline__desc">
+                Built HiApp's web chat platform in React and pitched in well beyond the front end, on backend
+                APIs in Go, Elixir and Python over Cassandra and on integration tests for the mobile apps.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Frontend Engineer</h3>
+              <p class="timeline__meta">Eventlinkpro, Yogyakarta · 2017</p>
+              <p class="timeline__desc">
+                Built an Eventbrite-style platform where organisers publish events and invite exhibitors to take
+                part, then carried the app over from AngularJS to Angular 2 and TypeScript.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Software Engineer</h3>
+              <p class="timeline__meta">Jetcompany.co, Yogyakarta · Mar – Dec 2016</p>
+              <p class="timeline__desc">
+                Built the web app for GetAjaib, a personal-assistant service, in AngularJS, and helped deliver
+                its Ionic mobile app and Laravel API.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Web Developer</h3>
+              <p class="timeline__meta">PT Gamatechno Indonesia · Apr 2014 – Feb 2016</p>
+              <p class="timeline__desc">
+                Enhanced transport, e-government and e-campus systems on Gamatechno's in-house framework to keep
+                up with growing use, and worked on site at Tarumanagara University building modules for its
+                academic division.
+              </p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Programmer</h3>
+              <p class="timeline__meta">Multismart Global Solusindo · Mar 2013 – Apr 2014</p>
+              <p class="timeline__desc">
+                Built and maintained the back office of sistemhotel.com, a hotel management system in PHP
+                (CodeIgniter) and MySQL, and made the PHPDrum company website on the side.
+              </p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="projects" class="stop">
+        <article class="panel">
+          <p class="eyebrow">05 — Projects</p>
+          <h2>Built for communities</h2>
+          <ul class="projects">
+            <li>
+              <a class="projects__name" href="https://play.google.com/store/apps/details?id=com.jelajahmagelangkab" target="_blank" rel="noopener">Jelajah Magelang</a>
+              <span class="projects__meta">Kominfo · Dec 2018 – May 2019</span>
+              <span class="projects__desc">
+                A guide to getting around Magelang. I built the server, web and mobile app: Laravel,
+                PostgreSQL, Vue and React Native.
+              </span>
+            </li>
+            <li>
+              <span class="projects__name">nJelajahi Wonosobo</span>
+              <span class="projects__meta">Kominfo · Aug – Dec 2019</span>
+              <span class="projects__desc">
+                Tourist-destination app for Wonosobo: Laravel, PostgreSQL, Vue, React Native and Flutter.
+              </span>
+            </li>
+            <li>
+              <span class="projects__name">Website Desa</span>
+              <span class="projects__meta">East Lampung · 2016 – 2020</span>
+              <span class="projects__desc">WordPress sites for about 220 villages to track yearly harvests.</span>
+            </li>
+            <li>
+              <span class="projects__name">Crop-yield portal</span>
+              <span class="projects__meta">Wonosobo Agriculture Dept. · 2017</span>
+              <span class="projects__desc">Vue.js dashboard for monitoring crop yields.</span>
+            </li>
+            <li>
+              <span class="projects__name">Dennyja World</span>
+              <span class="projects__meta">Jakarta · 2019 – 2021</span>
+              <span class="projects__desc">Blogging platform and API in Laravel, PostgreSQL and Vue.</span>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="skills" class="stop stop--right">
+        <article class="panel">
+          <p class="eyebrow">06 — Toolkit</p>
+          <h2>What I work with</h2>
+          <dl class="skills">
+            <div>
+              <dt>Focus</dt>
+              <dd>Shopify, UI/UX, team leadership, web performance</dd>
+            </div>
+            <div>
+              <dt>Frontend</dt>
+              <dd>React + TypeScript, Angular, Vue.js, Tailwind, Bootstrap, Material</dd>
+            </div>
+            <div>
+              <dt>Mobile</dt>
+              <dd>Flutter, React Native, Ionic</dd>
+            </div>
+            <div>
+              <dt>Backend</dt>
+              <dd>PHP (Laravel, CodeIgniter), Node.js (Express), Django</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>MySQL, PostgreSQL, SQLite</dd>
+            </div>
+            <div>
+              <dt>Speaks</dt>
+              <dd>Indonesian, Javanese, English, a little Sasak</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section id="education" class="stop">
+        <article class="panel">
+          <p class="eyebrow">07 — Education</p>
+          <h2>Where it started</h2>
+          <ol class="timeline">
+            <li>
+              <h3 class="timeline__role">Bachelor's Degree, Information Technology</h3>
+              <p class="timeline__meta">Universitas Jenderal Achmad Yani Yogyakarta · 2009 – 2013</p>
+            </li>
+            <li>
+              <h3 class="timeline__role">Developer Coaching #87: DevOps</h3>
+              <p class="timeline__meta">Dicoding · Certification</p>
+            </li>
+            <li>
+              <h3 class="timeline__role">State Senior High School 3</h3>
+              <p class="timeline__meta">Sumbawa Besar, West Nusa Tenggara · 2006 – 2009</p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="contact" class="stop stop--right">
+        <article class="panel">
+          <p class="eyebrow">08 — Contact</p>
+          <h2>Let's build something.</h2>
+          <p class="contact-lede">Have a project, a role or an idea? Send a message and it lands straight in my inbox.</p>
+          <p>
+            <a class="button contact-open" href="mailto:saputranady@gmail.com" data-open-contact aria-haspopup="dialog">
+              <svg class="icon" aria-hidden="true"><use href="#icon-form" /></svg>
+              Write me a message
+            </a>
+          </p>
+          <p class="contact-alt">
+            Or email <a class="cta" href="mailto:saputranady@gmail.com">saputranady@gmail.com</a>
+          </p>
+          <ul class="links">
+            <li><a href="https://www.linkedin.com/in/saputranady" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://nadysaptra.web.id" target="_blank" rel="noopener">nadysaptra.web.id</a></li>
+            <li>@itsnadysaptra</li>
+            <li>Yogyakarta, Indonesia</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <!-- Contact form (sends through EmailJS, see src/contact.js). Without JS the openers fall back to mailto. -->
+    <dialog class="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-intro" data-state="idle">
+      <button class="contact-dialog__close" type="button" aria-label="Close" data-close>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+      </button>
+
+      <div class="contact-dialog__head">
+        <span class="contact-dialog__badge"><svg class="icon" aria-hidden="true"><use href="#icon-form" /></svg></span>
+        <div>
+          <h2 id="contact-title">Send me a message</h2>
+          <p id="contact-intro">Tell me about your project, role or idea. It goes straight to my inbox.</p>
+        </div>
+      </div>
+
+      <form class="contact-form" novalidate>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="from_name" type="text" autocomplete="name" required maxlength="100" aria-describedby="cf-name-error" />
+          <p class="field__error" id="cf-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="reply_to" type="email" autocomplete="email" inputmode="email" required maxlength="160" aria-describedby="cf-email-error" />
+          <p class="field__error" id="cf-email-error"></p>
+        </div>
+        <div class="field">
+          <div class="field__label-row">
+            <label for="cf-message">Message</label>
+            <span class="field__count" aria-hidden="true"><span data-count>0</span> / 2000</span>
+          </div>
+          <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="2000" aria-describedby="cf-message-error"></textarea>
+          <p class="field__error" id="cf-message-error"></p>
+        </div>
+        <!-- Spam trap: hidden from people, often filled in by bots. -->
+        <div class="field--trap" aria-hidden="true">
+          <label for="cf-company">Company</label>
+          <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p class="contact-form__error" role="alert" hidden>
+          Sorry, the message couldn't be sent. Please try again, or email me at
+          <a href="mailto:saputranady@gmail.com">saputranady@gmail.com</a>.
+        </p>
+
+        <button class="button contact-form__submit" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="contact-form__submit-label">Send message</span>
+        </button>
+      </form>
+
+      <div class="contact-dialog__done" role="status" hidden>
+        <span class="contact-dialog__check"><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg></span>
+        <h3>Message sent</h3>
+        <p>Thanks<span data-done-name></span>! I'll get back to you at <strong data-done-email></strong>.</p>
+        <button class="button button--ghost" type="button" data-close>Close</button>
+      </div>
+    </dialog>
+
+    <!-- Scene controls come after the content in tab order; they're fixed-position on screen. -->
+    <nav class="tour-rail" aria-label="Tour progress">
+      <a href="#intro"><span>Intro</span></a>
+      <a href="#about"><span>About</span></a>
+      <a href="#now"><span>Now</span></a>
+      <a href="#journey"><span>2019 – 2023</span></a>
+      <a href="#roots"><span>2013 – 2019</span></a>
+      <a href="#projects"><span>Projects</span></a>
+      <a href="#skills"><span>Skills</span></a>
+      <a href="#education"><span>Education</span></a>
+      <a href="#contact"><span>Contact</span></a>
+    </nav>
+
+    <div class="zoom-controls" role="group" aria-label="Camera zoom">
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom="reset" aria-label="Reset zoom">1×</button>
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    </div>
+
+    <footer class="site-footer">
+      <p>© 2026 Dwi Saputra Nady · Built with Three.js</p>
+      <p class="site-footer__credit">
+        3D model:
+        <a href="https://sketchfab.com/3d-models/forest-house-52429e4ef7bf4deda1309364a2cda86f" target="_blank" rel="noopener">"Forest House"</a>
+        by
+        <a href="https://sketchfab.com/peachyroyalty" target="_blank" rel="noopener">peachyroyalty</a>,
+        <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.
+        Desk, devices and car modelled in code.
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
